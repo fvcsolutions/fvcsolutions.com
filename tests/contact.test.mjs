@@ -141,10 +141,53 @@ test('the optional name is carried on any topic and left out when blank', async 
 test('a name over the limit is refused, and the longest submission fits Pipebrain', async () => {
   const res = await post({ topic: 'legal', name: 'x'.repeat(121), message: 'hello there', altcha: await solvedPayload() });
   assert.equal(res.statusCode, 400);
+  const longestEmail = `${'e'.repeat(64)}@${'d'.repeat(185)}.com`;
+  assert.equal(longestEmail.length, 254);
   const body = feedbackRequest({
     projectKey: 'pk_test',
-    ...parseSubmission({ topic: 'business', name: 'x'.repeat(120), message: 'y'.repeat(3700), altcha: 'a' }),
+    ...parseSubmission({ topic: 'business', name: 'x'.repeat(120), email: longestEmail, message: 'y'.repeat(3450), altcha: 'a' }),
   });
   assert.ok(body.message.length <= 4000, String(body.message.length));
-  assert.throws(() => parseSubmission({ topic: 'legal', message: 'y'.repeat(3701), altcha: 'a' }));
+  assert.throws(() => parseSubmission({ topic: 'legal', message: 'y'.repeat(3451), altcha: 'a' }));
+});
+
+test('an optional reply email is carried as a Reply to line, beside or without a name', async () => {
+  const both = await post({ topic: 'business', name: 'Pat Doe', email: '  pat@example.com ', message: 'We need an app.', altcha: await solvedPayload() });
+  const emailOnly = await post({ topic: 'support', email: 'sam@example.co.uk', message: 'Help please', altcha: await solvedPayload() });
+  assert.deepEqual([both.statusCode, emailOnly.statusCode], [200, 200], `${both.body} ${emailOnly.body}`);
+  assert.match(
+    sent[0].body.message,
+    /^Contact form \(New Business\): We need an app\.\n\nName: Pat Doe\nReply to: pat@example\.com\n\nWe need an app\./,
+  );
+  assert.match(sent[1].body.message, /^Contact form \(Support\): Help please\n\nReply to: sam@example\.co\.uk\n\nHelp please$/);
+});
+
+test('no email, or a blank one, files as before with no Reply to line', async () => {
+  const none = await post({ topic: 'support', message: 'Help please', altcha: await solvedPayload() });
+  const blank = await post({ topic: 'support', email: '   ', message: 'Help please', altcha: await solvedPayload() });
+  assert.deepEqual([none.statusCode, blank.statusCode], [200, 200]);
+  for (const item of sent) {
+    assert.equal(item.body.message, 'Contact form (Support): Help please\n\nHelp please');
+  }
+});
+
+test('a malformed or overlong email is refused as invalid_email and nothing is filed', async () => {
+  const bad = [
+    'not-an-email',
+    'pat@example',
+    '@example.com',
+    'pat@@example.com',
+    'pat@ex ample.com',
+    'pat@example.com\nBcc: x@y.z',
+    'pat@.com',
+    'pat@example.',
+    `${'e'.repeat(64)}@${'d'.repeat(186)}.com`,
+    42,
+  ];
+  for (const email of bad) {
+    const res = await post({ topic: 'support', email, message: 'hello there', altcha: await solvedPayload() });
+    assert.equal(res.statusCode, 400, `${JSON.stringify(email)} -> ${res.body}`);
+    assert.equal(JSON.parse(res.body).error, 'invalid_email');
+  }
+  assert.equal(sent.length, 0);
 });

@@ -54,7 +54,7 @@ The schedule form posts to `site.calendly.url` with the form values as query-str
 
 ## Contact form
 
-`/contact` is the only way the site offers to reach us: no email address appears anywhere on it. The form (topic, optional name, message, ALTCHA check) posts to the `fvcsolutions-contact` Lambda ([`functions/contact/`](functions/contact/)), which sits behind a public Lambda function URL because GitHub Pages can't run server code. The Lambda hands out ALTCHA proof-of-work challenges, verifies each solution once (spent solutions go in a DynamoDB table), then files the message as an FVCW feedback item in Pipebrain. The Pipebrain widget key stays in the Lambda.
+`/contact` is the only way the site offers to reach us: no email address appears anywhere on it. The form (topic, optional name, optional email for a reply, message, ALTCHA check) posts to the `fvcsolutions-contact` Lambda ([`functions/contact/`](functions/contact/)), which sits behind a public Lambda function URL because GitHub Pages can't run server code. The Lambda hands out ALTCHA proof-of-work challenges, verifies each solution once (spent solutions go in a DynamoDB table), then files the message as an FVCW feedback item in Pipebrain, with a `Reply to:` line when the visitor gave an email (a malformed one is refused as `invalid_email`). The reply email is never published on the site. The Pipebrain widget key stays in the Lambda.
 
 - Infra: [`infra/contact.yaml`](infra/contact.yaml), one CloudFormation stack in us-east-1 (AWS profile `FVC`). The function URL's CORS admits `https://fvcsolutions.com` and `http://localhost:4321`.
 - Keys: Pipebrain Secrets, project FVCW, env prod: `FVCW_SITE_ALTCHA_KEY` and `FVCW_SITE_FEEDBACK_KEY`.

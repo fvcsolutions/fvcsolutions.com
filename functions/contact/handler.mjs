@@ -1,7 +1,8 @@
 // Lambda behind the fvcsolutions.com contact form, reached through its public function URL.
 // The function URL's own CORS settings (infra/contact.yaml) admit https://fvcsolutions.com.
 //   GET  /challenge  a signed ALTCHA challenge, valid for 10 minutes
-//   POST /message    {topic, message, altcha, website, name?} -> Pipebrain feedback item in FVCW
+//   POST /message    {topic, message, altcha, website, name?, email?} -> Pipebrain feedback item in FVCW
+//                    email is an optional reply address; a malformed one is refused (400 invalid_email).
 //                    Each solved challenge files one message only (spent.mjs).
 import { createChallenge, randomInt, verifySolution } from 'altcha-lib';
 import { deriveKey } from 'altcha-lib/algorithms/pbkdf2';
@@ -101,6 +102,7 @@ async function submit(event) {
         topic: submission.topic,
         message: submission.message,
         name: submission.name,
+        email: submission.email,
       }),
     ),
     signal: AbortSignal.timeout(8_000),

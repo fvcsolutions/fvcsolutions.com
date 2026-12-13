@@ -46,7 +46,7 @@ const jsonLd = [
       <h1 class="fade-up delay-1">Contact us</h1>
       <p class="lede fade-up delay-2">
         Questions about our products, your privacy, our terms, or a project you have in mind? Send us a message and
-        we'll read it. Include a way to reach you in your message if you'd like a reply.
+        we'll read it. Add an email if you'd like a reply.
       </p>
     </div>
   </header>
@@ -70,8 +70,17 @@ const jsonLd = [
         </div>
 
         <div class="field">
+          <label class="field-label" for="contact-email">
+            Email for a reply <span class="optional">Optional</span>
+          </label>
+          <input id="contact-email" name="email" type="email" maxlength="254" autocomplete="email"
+            aria-describedby="contact-email-hint" />
+          <p id="contact-email-hint" class="field-help">Optional. We use it only to answer you.</p>
+        </div>
+
+        <div class="field">
           <label class="field-label" for="contact-message">Message</label>
-          <textarea id="contact-message" name="message" rows="8" minlength="2" maxlength="3700" required
+          <textarea id="contact-message" name="message" rows="8" minlength="2" maxlength="3450" required
             aria-describedby="contact-message-hint"></textarea>
           <p id="contact-message-hint" class="field-help">Please don't include passwords or anything you want kept secret.</p>
         </div>
@@ -113,6 +122,7 @@ const jsonLd = [
     invalid_topic: 'Choose a topic.',
     invalid_message: 'Write a message of at least two characters.',
     invalid_name: 'Shorten your name to 120 characters or fewer.',
+    invalid_email: 'Check your email address, or leave it blank.',
     captcha_missing: "Tick the check box first, so we know you're not a bot.",
     captcha_failed: "The check didn't pass. Tick the box again, then send.",
     captcha_expired: 'The check expired. Tick the box again, then send.',
@@ -127,6 +137,7 @@ const jsonLd = [
   const endpoint = form.dataset.endpoint as string;
   const topic = document.getElementById('contact-topic') as HTMLSelectElement;
   const message = document.getElementById('contact-message') as HTMLTextAreaElement;
+  const email = document.getElementById('contact-email') as HTMLInputElement;
   const status = document.getElementById('contact-status') as HTMLParagraphElement;
   const send = document.getElementById('contact-send') as HTMLButtonElement;
   const widget = document.getElementById('contact-altcha') as any;
@@ -154,6 +165,13 @@ const jsonLd = [
       message.focus();
       return;
     }
+    // The form is novalidate, so ask the browser's own type="email" check here.
+    const replyTo = email.value.trim();
+    if (replyTo && !email.validity.valid) {
+      show(MESSAGES.invalid_email, 'error');
+      email.focus();
+      return;
+    }
     const altcha = String(data.get('altcha') ?? '');
     if (!altcha) {
       show(MESSAGES.captcha_missing, 'error');
@@ -162,6 +180,7 @@ const jsonLd = [
     const body = JSON.stringify({
       topic: topic.value,
       name: String(data.get('name') ?? '').trim(),
+      ...(replyTo ? { email: replyTo } : {}),
       message: text,
       website: data.get('website') ?? '',
       altcha,
@@ -269,7 +288,7 @@ const jsonLd = [
     vertical-align: middle;
   }
 
-  select, textarea, input[type="text"] {
+  select, textarea, input[type="text"], input[type="email"] {
     width: 100%;
     min-height: 48px;
     background: var(--bg-2);
@@ -284,12 +303,12 @@ const jsonLd = [
   }
   textarea { min-height: 180px; resize: vertical; }
   select { cursor: pointer; }
-  select:focus, textarea:focus, input[type="text"]:focus {
+  select:focus, textarea:focus, input[type="text"]:focus, input[type="email"]:focus {
     outline: none;
     border-color: var(--accent);
     background: var(--bg);
   }
-  select:focus-visible, textarea:focus-visible, input[type="text"]:focus-visible {
+  select:focus-visible, textarea:focus-visible, input[type="text"]:focus-visible, input[type="email"]:focus-visible {
     outline: 2px solid var(--accent-warm);
     outline-offset: 2px;
   }
