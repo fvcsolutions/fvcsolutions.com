@@ -1,6 +1,6 @@
 {
   "label": "03 · Engagement",
-  "title": "Three ways to work with us.",
+  "title": "Ways to work with us.",
   "lede": "Pick the shape that fits. Or tell us about your problem and we'll suggest which one makes sense.",
   "items": [
     {
@@ -30,6 +30,18 @@
       ]
     },
     {
+      "tag": "Fix",
+      "name": "Rescue",
+      "price": "$5,000 · 1 week",
+      "description": "For an app built fast — often with AI — that looks finished but doesn't hold up in real use.",
+      "features": [
+        "Codebase & failure assessment",
+        "Fix the worst breakages",
+        "Tests that prove the fixes",
+        "Fixed-price plan for the rest"
+      ]
+    },
+    {
       "tag": "Advisory",
       "name": "Review",
       "price": "$5,000 · 1 week",
@@ -40,6 +52,22 @@
         "Written findings & action list",
         "Follow-up working session"
       ]
+    },
+    {
+      "tag": "For dev teams",
+      "name": "Workflow Setup",
+      "price": "$7,500 · 2 weeks",
+      "description": "For software teams adopting coding agents who want working code, not just more code.",
+      "features": [
+        "Acceptance-test-first agent workflow in your repo",
+        "Agent instructions, skills & guardrails",
+        "Independent verification before sign-off",
+        "One real feature delivered through it",
+        "Written playbook & handover session"
+      ],
+      "href": "/workflow",
+      "linkLabel": "How Workflow Setup works"
     }
-  ]
+  ],
+  "terms": "Engagements longer than 30 days are billed 50% at the start and 50% on completion. Shorter engagements are billed on completion."
 }

@@ -12,7 +12,7 @@
     "country": "United States",
     "countryCode": "US"
   },
-  "founded": "1999",
+  "founded": "2000",
   "description": "AI-powered software for small business. A small, experienced team designing and shipping AI-powered applications. Fixed-scope engagements. No retainers. No maintenance contracts.",
   "shortDescription": "AI-powered software for small business",
   "features": {
@@ -40,6 +40,7 @@
   "nav": [
     { "label": "What we build", "href": "/#build" },
     { "label": "How we work", "href": "/#method" },
-    { "label": "Portfolio", "href": "/portfolio" }
+    { "label": "Portfolio", "href": "/portfolio" },
+    { "label": "Workflow setup", "href": "/workflow" }
   ]
 }

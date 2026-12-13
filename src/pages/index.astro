@@ -16,7 +16,7 @@ const spotlights = [
 ];
 
 // Parse engagement price strings into structured Offer pricing.
-// "$5,000 · 2 weeks" → { price: "5000" }
+// "$5,000 · 2 weeks" → { price: "5000" }; "$7,500 · 2 weeks" → { price: "7500" }
 // "$15,000 — $30,000 · 4 to 8 weeks" → { minPrice: "15000", maxPrice: "30000" }
 const parsePrice = (priceStr: string) => {
   const nums = priceStr.match(/\$([\d,]+)/g)?.map((m) => m.replace(/[$,]/g, '')) ?? [];
@@ -106,6 +106,7 @@ const orgLd = {
         name: it.name,
         description: it.description,
         category: it.tag,
+        ...(it.href ? { url: new URL(it.href, site.url).toString() } : {}),
         itemOffered: {
           '@type': 'Service',
           name: it.name,
@@ -172,7 +173,7 @@ const faqLd = {
       name: 'How much do projects cost?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Discovery and Review engagements start at $5,000. A typical Build engagement is $15,000 to $30,000. Larger or multi-phase work is priced individually.',
+        text: 'Discovery, Review and Rescue engagements start at $5,000. Workflow Setup, for software teams adopting coding agents, is $7,500. A typical Build engagement is $15,000 to $30,000. Larger or multi-phase work is priced individually.',
       },
     },
     {
@@ -293,9 +294,13 @@ const faqLd = {
             <ul>
               {item.features.map((f) => <li>{f}</li>)}
             </ul>
+            {item.href && (
+              <a class="eng-link" href={item.href}>{item.linkLabel ?? 'Learn more'}</a>
+            )}
           </article>
         ))}
       </div>
+      {engagement.terms && <p class="eng-terms reveal">{engagement.terms}</p>}
     </div>
   </section>
 
@@ -381,6 +386,8 @@ const faqLd = {
     font-family: var(--mono);
     font-size: 12px;
     color: var(--ink-faint);
+    flex-wrap: wrap;
+    row-gap: 24px;
   }
   .hero-meta strong {
     color: var(--ink);
@@ -541,12 +548,17 @@ const faqLd = {
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
   }
+  /* Six tracks, each card spans two: three per row. A short last row
+     (one or two cards) is centred instead of hanging off the left. */
   .eng-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 24px;
     margin-top: 64px;
   }
+  .eng-grid > .eng-card { grid-column: span 2; }
+  .eng-grid > .eng-card:nth-child(3n+1):nth-last-child(2) { grid-column: 2 / span 2; }
+  .eng-grid > .eng-card:nth-child(3n+1):last-child { grid-column: 3 / span 2; }
   .eng-card {
     background: var(--bg);
     border: 1px solid var(--line);
@@ -604,6 +616,28 @@ const faqLd = {
     left: 0;
     color: var(--accent);
     font-family: var(--mono);
+  }
+  .eng-link {
+    display: inline-flex;
+    gap: 8px;
+    margin-top: 24px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .eng-link::after { content: '→'; transition: transform 0.2s; }
+  .eng-link:hover { color: var(--accent-warm); }
+  .eng-link:hover::after { transform: translateX(3px); }
+  .eng-terms {
+    margin-top: 40px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--ink-faint);
+    letter-spacing: 0.02em;
+    max-width: 720px;
   }
 
   /* TEAM */
@@ -684,6 +718,9 @@ const faqLd = {
     .method :global(.container) { grid-template-columns: 1fr; gap: 48px; }
     .build-grid { grid-template-columns: 1fr; }
     .eng-grid { grid-template-columns: 1fr; }
+    .eng-grid > .eng-card,
+    .eng-grid > .eng-card:nth-child(3n+1):nth-last-child(2),
+    .eng-grid > .eng-card:nth-child(3n+1):last-child { grid-column: auto; }
     .team :global(.container) { grid-template-columns: 1fr; }
     .team-spacer { display: none; }
     .hero-meta { flex-direction: column; gap: 24px; }

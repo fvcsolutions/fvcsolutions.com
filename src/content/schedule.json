@@ -48,7 +48,9 @@
         "options": [
           { "value": "Build a custom AI-powered application", "title": "Build something", "sub": "A custom AI-powered application or internal tool" },
           { "value": "Discovery & strategy", "title": "Discovery", "sub": "Figure out where AI fits in your business, and what to build first" },
+          { "value": "Rescue of an app that doesn't hold up", "title": "Rescue", "sub": "Fix an app that doesn't hold up" },
           { "value": "Review of existing AI work", "title": "Review", "sub": "A second pair of eyes on something you (or another team) built" },
+          { "value": "Workflow Setup for a dev team", "title": "Workflow Setup", "sub": "Set up an agent workflow for my dev team" },
           { "value": "Not sure yet", "title": "Not sure yet", "sub": "Help me figure out what I need" }
         ]
       },
@@ -69,7 +71,8 @@
         "help": "Honest answer is best. Helps us suggest a realistic shape for the work.",
         "required": true,
         "options": [
-          { "value": "$5,000 (Discovery or Review)", "title": "~$5,000", "sub": "Discovery or Review engagement" },
+          { "value": "$5,000 (Discovery, Review or Rescue)", "title": "~$5,000", "sub": "Discovery, Review or Rescue" },
+          { "value": "$7,500 (Workflow Setup)", "title": "~$7,500", "sub": "Workflow Setup" },
           { "value": "$15,000 - $30,000 (Build)", "title": "$15,000 — $30,000", "sub": "A typical Build engagement" },
           { "value": "Larger / more complex", "title": "Larger / more complex", "sub": "$30,000+ or multi-phase" },
           { "value": "Not sure / want to discuss", "title": "Not sure", "sub": "Want to discuss on the call" }

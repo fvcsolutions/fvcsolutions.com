@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "title": "Workflow Setup",
+    "description": "Workflow Setup from FVC Solutions: for software teams adopting coding agents like Claude Code. We set up an acceptance-test-first agent workflow in your repo and deliver one real feature through it. $7,500, 2 weeks, fixed scope."
+  },
+  "head": {
+    "breadcrumb": "Workflow setup · For dev teams",
+    "title": [
+      { "text": "Coding agents that ship " },
+      { "text": "working code.", "italic": true }
+    ],
+    "lede": "For software teams adopting Claude Code and similar tools who are getting lots of code that passes its tests but doesn't actually work. In two weeks we set up a workflow in your repo that fixes that, and ship one real feature through it."
+  },
+  "who": {
+    "label": "01 · Who it's for",
+    "title": "Teams already using coding agents.",
+    "body": [
+      "You've adopted Claude Code or a similar agent. Output went up. So did the amount of code that passes its tests and still breaks when someone uses it.",
+      "You don't need more code. You need code that works."
+    ]
+  },
+  "problem": {
+    "label": "02 · The problem",
+    "title": [
+      { "text": "Agents build " },
+      { "text": "in layers.", "italic": true }
+    ],
+    "body": [
+      "Give an agent a feature and it builds horizontally: the data model, then the API, then the screens, one layer at a time. You get a thin film of code across the whole feature, and few paths that work end to end.",
+      "Each layer passes its own tests. Nobody checked the path a user actually takes.",
+      "Better prompts don't fix this. Changing the unit of work does."
+    ]
+  },
+  "setup": {
+    "label": "03 · What we set up",
+    "title": "A workflow, in your repo.",
+    "items": [
+      {
+        "title": "Vertical slices, specified by acceptance tests",
+        "description": "Work is cut into thin slices that each run end to end. Every slice starts with an acceptance test that says what done means. The agent builds until that test passes."
+      },
+      {
+        "title": "A builder and a separate verifier",
+        "description": "One agent builds. A second agent, starting from a fresh context, checks the work against the acceptance test. The agent never grades its own work."
+      },
+      {
+        "title": "Instructions, skills and guardrails",
+        "description": "Agent instructions, skills and guardrails live in your repo, versioned with your code, so every session starts from the same rules."
+      },
+      {
+        "title": "People stay the gate",
+        "description": "Agents build and check. Your team makes the decisions and signs off on the work."
+      }
+    ],
+    "note": "Works with the tools and issue tracker you already use."
+  },
+  "deliverables": {
+    "label": "04 · What you get",
+    "title": "Five things, in two weeks.",
+    "items": [
+      {
+        "title": "Acceptance-test-first agent workflow in your repo",
+        "description": "Set up in your codebase and wired to your test setup. Not a slide deck."
+      },
+      {
+        "title": "Agent instructions, skills & guardrails",
+        "description": "Written for your project and committed alongside your code."
+      },
+      {
+        "title": "Independent verification before sign-off",
+        "description": "A fresh-context verifier checks each slice against its acceptance test before a person signs off."
+      },
+      {
+        "title": "One real feature delivered through it",
+        "description": "We pick a feature from your backlog together and ship it with the workflow, so you see it work on your code."
+      },
+      {
+        "title": "Written playbook & handover session",
+        "description": "A plain-language playbook for your team, and a working session to walk through it."
+      }
+    ]
+  },
+  "proof": {
+    "label": "05 · Proof",
+    "title": "We use it ourselves.",
+    "body": "We use this workflow every day to build our own products.",
+    "links": [
+      { "label": "20 weeks of real figures, each with its source", "href": "https://pipebrain.dev", "site": "pipebrain.dev" },
+      { "label": "Vertical slices, not better prompts", "prefix": "Jason's write-up:", "href": "https://pwningcode.com/notes/vertical-slices-not-better-prompts/", "site": "pwningcode.com" }
+    ]
+  },
+  "pricing": {
+    "label": "06 · Price & terms",
+    "title": "One fixed price.",
+    "terms": [
+      "Fixed scope.",
+      "Billed on completion."
+    ]
+  },
+  "cta": {
+    "title": [
+      { "text": "Bringing agents into " },
+      { "text": "your team?", "italic": true }
+    ],
+    "sub": "Tell us how your team works today and where agent output falls short. We'll tell you whether this fits.",
+    "ctaLabel": "Tell us about your team",
+    "ctaHref": "/contact"
+  }
+}

@@ -5,7 +5,7 @@
       { "text": "A few of the things " },
       { "text": "we've shipped.", "italic": true }
     ],
-    "lede": "Three projects we're actively building, plus a sample of past client work. Twenty years' worth of code doesn't fit on one page — what's here is what we think is most relevant to the work we're focused on now."
+    "lede": "Three projects we're actively building, plus a sample of past client work. Twenty-five years' worth of code doesn't fit on one page — what's here is what we think is most relevant to the work we're focused on now."
   },
   "active": {
     "label": "01 · Currently building",
@@ -23,7 +23,7 @@
         "meta": "Internal · 2026",
         "title": "PipeBrain",
         "role": "Agentic workflow · work ledger",
-        "description": "The work ledger behind software built by agents, and the workflow we use to speed up our own development. A person writes and approves the requirement, an agent builds each task, and a second agent runs its checks and records the proof. Some checks only a person can pass, so humans stay the gate. We use it every day — it's part of why we ship faster than firms our size usually can."
+        "description": "The work ledger behind software built by agents, and the workflow we use to speed up our own development. A person writes and approves the requirement, an agent builds each task, and a second agent runs its checks and records the proof. Some checks only a person can pass, so humans stay the gate. We use it every day — it's part of why we ship faster than firms our size usually can. See 20 weeks of real figures at pipebrain.dev."
       },
       {
         "id": "downbad",

@@ -2,12 +2,14 @@
 
 > AI-powered software for small business. A small, experienced team designing and shipping custom AI-powered applications. Fixed-scope engagements. No retainers. No maintenance contracts.
 
-FVC Solutions (legal name: Future Vision Concepts, LLC) is a two-person software studio based in Greater Columbus, Ohio, founded in 1999. We design and build custom AI-powered applications for small businesses, with a focus on engineering discipline around AI failure modes — evaluations before features, graceful fallbacks, human review, audit trails.
+FVC Solutions (legal name: Future Vision Concepts, LLC) is a two-person software studio based in Greater Columbus, Ohio, founded in 2000. We design and build custom AI-powered applications for small businesses, with a focus on engineering discipline around AI failure modes — evaluations before features, graceful fallbacks, human review, audit trails.
 
 ## Who we serve
 - Small businesses across the United States, with a local presence in Greater Columbus, Ohio
 - Teams that need one well-built internal tool rather than another SaaS subscription
 - Companies already building with AI who want a second pair of eyes on architecture, prompts, or evaluations
+- Owners of an app built fast — often with AI — that looks finished but doesn't hold up in real use
+- Software teams adopting coding agents (Claude Code and similar) who want working code, not just more code
 
 ## What we build
 - Custom internal tools — intake systems, workflow tooling, dashboards, reporting
@@ -24,21 +26,26 @@ FVC Solutions (legal name: Future Vision Concepts, LLC) is a two-person software
 ## Engagements and pricing
 - **Discovery** — $5,000 · 2 weeks. Stakeholder interviews, process & data audit, written recommendation, scoped build proposal.
 - **Build** — $15,000 to $30,000 · 4 to 8 weeks. One well-scoped application designed, built, tested, and handed off. Includes evaluation harness, full source code & documentation, and 30 days of post-launch support. This is our most common engagement.
+- **Rescue** — $5,000 · 1 week. For an app built fast — often with AI — that looks finished but doesn't hold up in real use. Codebase & failure assessment, fixes for the worst breakages, tests that prove the fixes, and a fixed-price plan for the rest.
 - **Review** — $5,000 · 1 week. Codebase & architecture review, prompt & evaluation critique, written findings, follow-up working session. For teams already building with AI.
+- **Workflow Setup** — $7,500 · 2 weeks. For software teams adopting coding agents who want working code, not just more code. Acceptance-test-first agent workflow in the team's repo, agent instructions, skills & guardrails, independent verification before sign-off, one real feature delivered through it, and a written playbook & handover session. Details: https://fvcsolutions.com/workflow
+
+Payment terms: engagements longer than 30 days are billed 50% at the start and 50% on completion. Shorter engagements are billed on completion. No retainers.
 
 ## Team
-- **Jason Barnes** — Engineering · Applications. 20+ years building software. Focused on AI-powered applications and the infrastructure that keeps them running in production.
+- **Jason Barnes** — Engineering · Applications. 25+ years building software. Focused on AI-powered applications and the infrastructure that keeps them running in production.
 - **Tom Jarrell** — Operations · Requirements. Translates business problems into technical ones. Runs discovery, manages scope.
 
 ## Key pages
 - [Home](https://fvcsolutions.com/): Services, method, engagements, team
 - [Portfolio](https://fvcsolutions.com/portfolio): Active work and selected past client engagements
+- [Workflow setup](https://fvcsolutions.com/workflow): Coding-agent workflow setup for software teams — what we set up, what you get, price and terms
 
 ## Common questions
 - **What does FVC Solutions build?** Custom AI-powered applications: internal tools, document intelligence pipelines, customer-facing AI assistants, process automation.
 - **Where is FVC Solutions located?** Greater Columbus, Ohio. We work with clients across the United States.
-- **How much do projects cost?** Discovery and Review start at $5,000. Typical Build engagements are $15,000 to $30,000.
-- **How long do projects take?** Most engagements run 3 to 8 weeks. Discovery is 2 weeks; Review is 1 week; Build is 4 to 8 weeks.
+- **How much do projects cost?** Discovery, Review and Rescue are $5,000 each. Workflow Setup is $7,500. Typical Build engagements are $15,000 to $30,000. Engagements longer than 30 days are billed 50% at the start and 50% on completion; shorter ones are billed on completion.
+- **How long do projects take?** Rescue and Review take 1 week. Discovery and Workflow Setup take 2 weeks. Build takes 4 to 8 weeks.
 - **Do you require retainers or maintenance contracts?** No. All engagements are fixed-scope and fixed-price. Clients receive full source code and documentation; there is no lock-in.
 - **How do you ensure AI features actually work?** We write evaluations before features — automated tests measuring real accuracy on the client's data — and design for AI failure modes from the start.
 - **Who owns the code?** The client. Full source code and documentation are delivered at hand-off.
