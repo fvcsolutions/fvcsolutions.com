@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import AstroPWA from '@vite-pwa/astro';
+import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro';
 import site from './src/content/site.json';
 
 const SITE = 'https://fvcsolutions.com';
@@ -46,14 +46,14 @@ export default defineConfig({
           { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
-      workbox: {
+      generateSW: {
         navigateFallback: '/',
         // /contact?topic=… must match the precached /contact, not fall back to the home page.
         ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^topic$/],
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webp,woff2}'],
         runtimeCaching: [
           {
-            urlPattern: /\/$|^https:\/\/fvcsolutions\.com\/(portfolio|schedule)$/,
+            urlPattern: /\/$|^https:\/\/fvcsolutions\.com\/(portfolio|schedule|workflow)$/,
             handler: 'StaleWhileRevalidate',
             options: { cacheName: 'pages' },
           },
