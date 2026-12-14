@@ -22,6 +22,7 @@
       { "text": "Tell us about it.", "italic": true }
     ],
     "sub": "A 30-minute call, no pitch, no pressure. We'll review your answers in advance so we can use the time well.",
+    "contactSub": "Tell us about your project. A short message is enough, and we'll reply.",
     "cta": { "label": "Schedule a call", "href": "/schedule" },
     "footnote": "We don't collect contact info for marketing or sale."
   }

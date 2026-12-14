@@ -22,11 +22,16 @@ const isActive = (href: string): boolean => {
       {site.nav.map((item) => (
         <a href={item.href} class:list={[{ active: isActive(item.href) }]}>{item.label}</a>
       ))}
-      {site.features.scheduleCall && (
+      {site.features.scheduleCall ? (
         <a
           href="/schedule"
           class:list={['btn', 'btn-primary', 'btn-arrow', { active: active === '/schedule' }]}
         >Schedule a call</a>
+      ) : (
+        <a
+          href={site.contactCta.href}
+          class:list={['btn', 'btn-primary', 'btn-arrow', { active: active === '/contact' }]}
+        >{site.contactCta.label}</a>
       )}
     </div>
   </div>

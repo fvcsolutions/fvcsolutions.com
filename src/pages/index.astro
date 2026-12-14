@@ -75,16 +75,12 @@ const orgLd = {
     },
     geoRadius: '80000',
   },
-  ...(site.features.scheduleCall
-    ? {
-        contactPoint: {
-          '@type': 'ContactPoint',
-          contactType: 'sales',
-          url: site.calendly.url,
-          availableLanguage: ['en'],
-        },
-      }
-    : {}),
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    url: site.features.scheduleCall ? site.calendly.url : `${site.url}/contact`,
+    availableLanguage: ['en'],
+  },
   sameAs: site.social.map((s) => s.url),
   knowsAbout: [
     'AI-powered application development',
@@ -210,8 +206,10 @@ const faqLd = {
       </h1>
       <p class="hero-sub fade-up delay-2">{home.hero.sub}</p>
       <div class="hero-cta fade-up delay-3">
-        {site.features.scheduleCall && (
+        {site.features.scheduleCall ? (
           <a href={home.hero.primaryCta.href} class="btn btn-primary btn-arrow">{home.hero.primaryCta.label}</a>
+        ) : (
+          <a href={site.contactCta.href} class="btn btn-primary btn-arrow">{site.contactCta.label}</a>
         )}
         <a href={home.hero.secondaryCta.href} class="btn btn-ghost">{home.hero.secondaryCta.label}</a>
       </div>
@@ -324,18 +322,20 @@ const faqLd = {
     </div>
   </section>
 
-  {site.features.scheduleCall && (
-    <section id="contact" class="final-cta">
-      <div class="container">
-        <h2><RichTitle segments={home.finalCta.title} /></h2>
-        <p>{home.finalCta.sub}</p>
-        <div class="hero-cta center">
+  <section id="contact" class="final-cta">
+    <div class="container">
+      <h2><RichTitle segments={home.finalCta.title} /></h2>
+      <p>{site.features.scheduleCall ? home.finalCta.sub : home.finalCta.contactSub}</p>
+      <div class="hero-cta center">
+        {site.features.scheduleCall ? (
           <a href={home.finalCta.cta.href} class="btn btn-primary btn-arrow">{home.finalCta.cta.label}</a>
-        </div>
-        <p class="footnote">{home.finalCta.footnote}</p>
+        ) : (
+          <a href={site.contactCta.href} class="btn btn-primary btn-arrow">{site.contactCta.label}</a>
+        )}
       </div>
-    </section>
-  )}
+      <p class="footnote">{home.finalCta.footnote}</p>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
