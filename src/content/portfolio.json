@@ -5,11 +5,11 @@
       { "text": "A few of the things " },
       { "text": "we've shipped.", "italic": true }
     ],
-    "lede": "Three projects we're actively building, plus a sample of past client work. Twenty-five years' worth of code doesn't fit on one page — what's here is what we think is most relevant to the work we're focused on now."
+    "lede": "Products we build and run ourselves, plus a sample of client work. Twenty-five years' worth of code doesn't fit on one page — what's here is most relevant to the work we do now."
   },
   "active": {
-    "label": "01 · Currently building",
-    "title": "In active development.",
+    "label": "01 · Our products",
+    "title": "Built and run by us.",
     "lede": "Products we build and ship, and the agentic workflow we build them with.",
     "items": [
       {
@@ -37,6 +37,18 @@
         "title": "Down Bad",
         "role": "SaaS · uptime monitoring",
         "description": "24/7 uptime monitoring with more features than the established tools, at a flat $50 a year — not per monitor, not per site. Built because we wanted better monitoring for our own infrastructure than the market was offering."
+      },
+      {
+        "id": "shootsmart",
+        "image": {
+          "src": "/images/portfolio/shootsmart.webp",
+          "alt": "ShootSm.art exposure triangle trainer: an indoor portrait scene set to f/2, 1/125 and ISO 1600, rated well exposed with a very shallow depth of field and noticeable grain"
+        },
+        "badge": { "kind": "active", "label": "shootsm.art", "href": "https://shootsm.art" },
+        "meta": "Product · 2026",
+        "title": "ShootSm.art",
+        "role": "Web app · AI photography coach",
+        "description": "An AI photography coach that gives camera settings for your exact body and lens, with the reason behind each number. Describe a shot, match a photo you like, or upload a frame to find what went wrong. Covers 400+ camera bodies and 1,000+ lenses, and it's free to start."
       },
       {
         "id": "kyntiq",
@@ -89,6 +101,7 @@
       { "text": "looks like one of these?", "italic": true }
     ],
     "sub": "Tell us about it. A 30-minute call, no pitch, no pressure.",
+    "contactSub": "Tell us about your project. A short message is enough, and we'll reply.",
     "ctaLabel": "Schedule a call",
     "ctaHref": "/schedule"
   }

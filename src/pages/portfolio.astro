@@ -21,7 +21,7 @@ const collectionLd = {
   '@id': `${site.url}/portfolio#webpage`,
   name: `Portfolio — ${site.name}`,
   url: `${site.url}/portfolio`,
-  description: 'Selected work from FVC Solutions — currently building PipeBrain, Down Bad and KyntiQ, plus a sample of past client engagements in custom AI-powered software.',
+  description: 'Selected work from FVC Solutions — our own products, including PipeBrain, Down Bad, ShootSm.art and KyntiQ, plus a sample of past client engagements in custom AI-powered software.',
   isPartOf: { '@id': `${site.url}/#website` },
   about: { '@id': `${site.url}/#org` },
   inLanguage: 'en-US',
@@ -42,7 +42,7 @@ const hasPast = portfolio.past.items.length > 0;
 
 <BaseLayout
   title="Portfolio"
-  description="Selected work from FVC Solutions — currently building PipeBrain, Down Bad and KyntiQ, plus a sample of past client engagements in custom AI-powered software."
+  description="Selected work from FVC Solutions — our own products, including PipeBrain, Down Bad, ShootSm.art and KyntiQ, plus a sample of past client engagements in custom AI-powered software."
   pathname="/portfolio"
   jsonLd={[breadcrumbLd, collectionLd]}
 >
@@ -120,15 +120,22 @@ const hasPast = portfolio.past.items.length > 0;
     </section>
   )}
 
-  {site.features.scheduleCall && (
-    <section class="cta-strip">
-      <div class="container">
-        <h2><RichTitle segments={portfolio.cta.title} /></h2>
-        <p>{portfolio.cta.sub}</p>
-        <a href={portfolio.cta.ctaHref} class="btn btn-primary btn-arrow">{portfolio.cta.ctaLabel}</a>
-      </div>
-    </section>
-  )}
+  <section class="cta-strip">
+    <div class="container">
+      <h2><RichTitle segments={portfolio.cta.title} /></h2>
+      {site.features.scheduleCall ? (
+        <>
+          <p>{portfolio.cta.sub}</p>
+          <a href={portfolio.cta.ctaHref} class="btn btn-primary btn-arrow">{portfolio.cta.ctaLabel}</a>
+        </>
+      ) : (
+        <>
+          <p>{portfolio.cta.contactSub}</p>
+          <a href={site.contactCta.href} class="btn btn-primary btn-arrow">{site.contactCta.label}</a>
+        </>
+      )}
+    </div>
+  </section>
 
   <dialog id="zoom-dialog" class="zoom-dialog" aria-label="Zoomed portfolio image">
     <button type="button" class="zoom-close" aria-label="Close zoomed image">&times;</button>
